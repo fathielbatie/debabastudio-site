@@ -1,0 +1,21 @@
+# Debaba Studio Productions
+
+> Debaba Studio Productions (Debaba) is an independent game studio in Doha, Qatar, run by two brothers: Fathi (producer) and Firas (co-creator). The name Debaba was a childhood nickname between the brothers. Contact: debabastudio@gmail.com.
+
+Facts: no game has an announced release date yet. Every game is in development.
+
+## Games
+
+- [Glowgrid](https://debabastudio.com/games/glowgrid.html): Glowgrid is a free block puzzle for Android and iOS. Drop pieces on the grid and clear lines, and when two colours meet they mix: red and yellow make orange. It is in development for Android and iOS. Platforms: Android, iOS. Status: In development.
+- [Glowbind](https://debabastudio.com/games/glowbind.html): Glowbind is an original horde-survivor game set in the Glowfield, the irradiated country left after the collapse, where the glow is the poison and the prize. Pick a scavenger, step out at dusk and outlive the night. It is in development for PC on Steam, Android and iOS. Platforms: PC (Steam), Android, iOS. Status: In development.
+- [Al-Qa'deh](https://debabastudio.com/games/al-qadeh.html): Al-Qa'deh (القعدة) is a card-game roguelike built on the games played at family gatherings across the Levant: Tarneeb, Baloot, Trix and Hand. Each run is one game. Win tables, pick guests with special powers in the souq, and chase the Kabboot, taking every trick. It is in development. Platforms: Android, iOS, PC. Status: In development.
+- [Ribbit Trap](https://debabastudio.com/games/ribbit-trap.html): Ribbit Trap is a troll platformer about Pip, a very confident pond frog, and a pond that lies to him. The exit runs away, the safe lily pad sinks, and the sign that told the truth last time doesn't this time. Four worlds and 68 levels, free in the browser, in English and Arabic. Platforms: Web browser (desktop and phone). Status: In development.
+- [Counterbound](https://debabastudio.com/games/counterbound.html): Counterbound is an HD-2D JRPG in which twelve heroes from twelve continents of a reincarnated Earth, each bound to one of twelve attributes, carry their own saga toward the truth behind the two portals that remade the world. It is co-created by the brothers Fathi and Firas, and is in development for PC on Steam. Platforms: PC (Steam). Status: In development.
+- [Counterbound: Past Beyond](https://debabastudio.com/games/counterbound-past-beyond.html): Counterbound: Past Beyond is the mobile prequel to Counterbound. On Earth-2113, a young man with the power to summon allies from the past, present and future searches for the truth behind "the project", while twelve candidates, one per attribute, compete for the title Warriors of the Event Horizon. In development for phones and tablets. Platforms: Android, iOS, Tablets. Status: In development.
+- [Rise and Shine](https://debabastudio.com/games/rise-and-shine.html): Rise and Shine is a story-driven third-person shooter for phones, set in a bright 1962 atomic-age city during the last five days before a nuclear war. Your choices decide who lives, who fights beside you, and whether the sun rises on Day Zero. Its creative director is the next Debaba generation: Fathi's son. Platforms: Android, iOS. Status: In development.
+
+## Studio
+
+- [Our story](https://debabastudio.com/story.html): Fathi on how he and his brother Firas turned a childhood nickname and a shared love of games into a studio.
+- [Privacy policy](https://debabastudio.com/privacy.html)
+- [Terms of use](https://debabastudio.com/terms.html)

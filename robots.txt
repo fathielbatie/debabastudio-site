@@ -1,0 +1,5 @@
+# All crawlers, including AI answer engines, are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://debabastudio.com/sitemap.xml
