@@ -168,7 +168,7 @@ home = f"""
     </div>
     <div class="mascot">
       <img src="assets/brand/debaba-badge.webp" alt="The Debaba badge: a big, friendly guy in a red shirt, flexing" width="640" height="640" fetchpriority="high">
-      <p class="p-tags" aria-label="Player one: Fathi. Player two: Firas."><span><i></i>P1 FATHI</span><span><i></i>P2 FIRAS</span></p>
+      <p class="p-tags" aria-label="Player one: Firas. Player two: Fathi."><span><i></i>P1 FIRAS</span><span><i></i>P2 FATHI</span></p>
     </div>
   </div>
   <div class="parade"><div aria-hidden="true">{parade}<span class="walker pip sprite" style="background-image:url(assets/sprites/pip-idle.png)"></span></div><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button></div>
@@ -191,13 +191,13 @@ home = f"""
 <section class="brothers" aria-labelledby="bro-title"><div class="wrap">
   <h2 id="bro-title">Meet the brothers</h2>
   <div class="grid">
-    <div class="pcard"><img class="portrait" src="assets/brand/fathi-pixel.png?v=2" alt="Pixel-art portrait of Fathi: short dark hair, full beard, black polo shirt" width="137" height="135" loading="lazy"><p class="tag">P1</p><h3>Fathi</h3><p>Producer. Turns ideas into builds and ships them.</p></div>
+    <div class="pcard"><img class="portrait" src="assets/brand/firas-pixel.png" alt="Pixel-art portrait of Firas: glasses, moustache, red plaid shirt over a grey hoodie" width="89" height="80" loading="lazy"><p class="tag">P1</p><h3>Firas</h3><p>Co-creator. Writes the worlds and characters, and playtests every build.</p></div>
     <div class="center">
       <img src="assets/brand/debaba-badge.webp" alt="" width="210" height="210" loading="lazy">
       <p class="nickname latin">DEBABA</p>
       <p class="gloss">Our childhood nickname.<br>He's the big guy on the badge.</p>
     </div>
-    <div class="pcard"><img class="portrait" src="assets/brand/firas-pixel.png" alt="Pixel-art portrait of Firas: glasses, moustache, red plaid shirt over a grey hoodie" width="89" height="80" loading="lazy"><p class="tag">P2</p><h3>Firas</h3><p>Co-creator. Writes the worlds and characters, and playtests every build.</p></div>
+    <div class="pcard"><img class="portrait" src="assets/brand/fathi-pixel.png?v=2" alt="Pixel-art portrait of Fathi: short dark hair, full beard, black polo shirt" width="137" height="135" loading="lazy"><p class="tag">P2</p><h3>Fathi</h3><p>Producer. Turns ideas into builds and ships them.</p></div>
   </div>
   <p class="center-link"><a class="btn ghost" href="story.html">Our story {ARROW}</a></p>
 </div></section>
