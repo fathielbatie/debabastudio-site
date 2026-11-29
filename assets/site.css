@@ -84,7 +84,7 @@ p { margin: 0 0 1em; max-width: 62ch; text-wrap: pretty; }
 @keyframes bob { 50% { transform: translateY(-8px); } }
 
 /* the parade: real walk cycles from Glowbind, scaled 3x, crossing the ground */
-.parade { position: relative; height: 136px; margin-top: clamp(12px, 2vw, 24px); overflow: hidden; }
+.parade { position: relative; height: 168px; margin-top: clamp(12px, 2vw, 24px); overflow: hidden; }
 .parade::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30px;
   background: linear-gradient(90deg, var(--navy-deep) 50%, var(--navy-ink) 0) 0 0 / 24px 15px, linear-gradient(90deg, var(--navy-ink) 50%, var(--navy-deep) 0) 0 15px / 24px 15px; }
 .walker { position: absolute; bottom: 26px; left: 0; width: 96px; height: 96px; background-size: 384px 96px; background-repeat: no-repeat;
@@ -325,4 +325,49 @@ p { margin: 0 0 1em; max-width: 62ch; text-wrap: pretty; }
 .g-hero > img:first-child:not(.logo) { object-position: center 35%; }
 @media (max-width: 980px) {
   .g-hero > .logo:not(.pixel) { width: min(62%, 420px); top: 5%; left: 50%; right: auto; transform: translateX(-50%); }
+}
+/* logos keep their own centring on hover (the cover zoom above must never move them) */
+.tile > img.logo { transform: var(--lt, translateX(-50%)); transition: transform 500ms var(--ease); }
+.t-rise-and-shine > img.logo { --lt: translate(-50%, -50%); }
+.tile:hover > img.logo, .tile:focus-visible > img.logo { transform: var(--lt, translateX(-50%)) translateY(-4px) scale(1.05); }
+/* Glowgrid: the two real phone screens stand under the logo, readable */
+.t-glowgrid .gg .ph { bottom: -14%; width: 33%; }
+.t-glowgrid .gg .p1 { left: 14%; } .t-glowgrid .gg .p2 { right: 14%; bottom: -20%; }
+.t-glowgrid .logo { top: 4%; width: min(62%, 400px); }
+@media (max-width: 980px) { .t-glowgrid .gg .ph { bottom: -38%; width: 30%; } .t-glowgrid .gg .p2 { bottom: -44%; } }
+@media (prefers-reduced-motion: reduce) { .tile:hover > img.logo { transform: var(--lt, translateX(-50%)); } }
+.t-counterbound .logo { top: 5%; width: min(64%, 488px); z-index: 2; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .45)); }
+/* parade cameos: real sprites from the other games, standing on the parade ground */
+.walker { z-index: 2; }
+.cameo { position: absolute; bottom: 26px; pointer-events: none; }
+.gg-blocks { left: 3%; width: 120px; height: 60px; }
+.gg-blocks i { position: absolute; bottom: 0; width: 28px; height: 28px; border-radius: 5px; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .22), inset 0 4px 0 rgba(255, 255, 255, .35); }
+.gg-blocks .b1 { left: 0; background: #FF5A7A; } .gg-blocks .b2 { left: 30px; background: #FFD447; }
+.gg-blocks .b3 { left: 90px; background: #4F8DFF; } .gg-blocks .b4 { left: 60px; bottom: 30px; background: #B37BFF; }
+.gg-blocks .drop { left: 60px; background: #FF9A3C; animation: gg-drop 6s steps(12) infinite; }
+.gg-blocks .b1, .gg-blocks .b2, .gg-blocks .b3 { animation: gg-clear 6s infinite; }
+.gg-blocks .b4 { animation: gg-fall 6s infinite; }
+@keyframes gg-drop { 0%, 20% { transform: translateY(-120px); opacity: 0; } 22% { opacity: 1; } 40% { transform: translateY(-30px); } 44%, 58% { transform: translateY(0); background: #FF9A3C; } 60%, 64% { background: #FFF6D8; } 70%, 100% { transform: translateY(0) scale(0); opacity: 0; } }
+@keyframes gg-clear { 0%, 58% { transform: none; } 60%, 64% { filter: brightness(2.2); } 70%, 92% { transform: scale(0); } 100% { transform: none; } }
+@keyframes gg-fall { 0%, 68% { transform: none; } 76%, 92% { transform: translateY(30px); } 100% { transform: none; } }
+.hanabi { left: 27%; width: 72px; height: 96px; animation: bob 3.2s ease-in-out infinite; filter: brightness(1.35) drop-shadow(0 0 6px rgba(251, 241, 222, .35)); }
+.card3d { left: 47%; width: 45px; height: 63px; bottom: 44px; perspective: 400px; animation: card-float 4s ease-in-out infinite; }
+.card3d img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; backface-visibility: hidden; animation: card-spin 4s linear infinite; }
+.card3d .back { transform: rotateY(180deg); animation-name: card-spin-b; }
+@keyframes card-spin { to { transform: rotateY(360deg); } }
+@keyframes card-spin-b { from { transform: rotateY(180deg); } to { transform: rotateY(540deg); } }
+@keyframes card-float { 50% { transform: translateY(-10px) rotate(-4deg); } }
+.pipbox { right: 15%; width: 144px; height: 144px; bottom: 14px; z-index: 3; pointer-events: auto; cursor: pointer; transition: transform 260ms cubic-bezier(.3, 1.4, .5, 1); }
+.pipbox.air { transform: translateY(-46px); }
+.pip2 { display: block; width: 144px; height: 144px; background-size: auto 144px; background-repeat: no-repeat; }
+.cameo.fly { right: calc(15% - 46px); bottom: 74px; z-index: 3; width: 32px; height: 32px; background-size: 64px 32px; opacity: 0; transform: translate(80px, -40px); transition: opacity 300ms, transform 1.2s cubic-bezier(.2, .9, .3, 1); animation: fly-flap 120ms steps(2) infinite; }
+.cameo.fly.in { opacity: 1; transform: translate(0, 0); animation: fly-flap 120ms steps(2) infinite, fly-hover 900ms ease-in-out infinite; }
+@keyframes fly-flap { to { background-position-x: -64px; } }
+@keyframes fly-hover { 50% { margin-bottom: 6px; } }
+@media (max-width: 560px) { .hanabi, .card3d { display: none; } .gg-blocks { transform: scale(.7); transform-origin: left bottom; } .pipbox { transform: scale(.75); transform-origin: right bottom; } .pipbox.air { transform: scale(.75) translateY(-46px); } }
+html.calm .cameo, html.calm .cameo *, html.calm .walker { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .cameo, .cameo * { animation: none !important; } .gg-blocks .drop { opacity: 0; } }
+@media (max-width: 560px) {
+  .p-tags { justify-content: center; gap: 28px; }
+  .cameo.fly { bottom: 50px; right: calc(15% - 30px); }
 }

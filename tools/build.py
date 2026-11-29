@@ -78,7 +78,7 @@ def page(path, title, desc, body, *, depth=0, current="", schema=None, image="/a
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="preload" href="{up}assets/fonts/Righteous.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{up}assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}assets/site.css?v=20261129">
+<link rel="stylesheet" href="{up}assets/site.css?v=20261129b">
 {ld({"@context": "https://schema.org", "@graph": graph})}
 </head>
 <body>
@@ -119,9 +119,10 @@ def tile_media(g, up=""):
             f'<video class="pixel hoverplay" autoplay muted loop playsinline preload="none" poster="{up}assets/video/glowbind-loop-poster.webp" aria-hidden="true">'
             f'<source src="{up}assets/video/glowbind-loop.mp4" type="video/mp4"></video>')
   if s == "ribbit-trap":
-    return parallax(up) + f'<img class="logo pixel" src="{up}assets/games/ribbit-logo.png" alt="" width="234" height="126">'
+    return (parallax(up) + clip(up, "ribbit-clips", pixel=True)
+            + f'<img class="logo pixel" src="{up}assets/games/ribbit-logo.png" alt="" width="234" height="126">')
   if s == "rise-and-shine":
-    return (f'<img class="alt" src="{up}assets/games/riseandshine-shot-1.webp" alt="" loading="lazy" decoding="async">'
+    return (clip(up, "riseandshine-clips") +
             f'<img class="logo" src="{up}assets/games/riseandshine-logo.webp" alt="" width="1200" height="574" loading="lazy">')
   if s == "glowgrid":
     return (f'<img src="{up}assets/games/glowgrid-bg.webp" alt="" loading="lazy" decoding="async">'
@@ -131,7 +132,8 @@ def tile_media(g, up=""):
   img = f'<img{" class=\"pixel\"" if g["pixel"] else ""} src="{up}assets/games/{g["cover"]}.webp" alt="" loading="lazy" decoding="async">'
   if s == "counterbound":
     heroes = "".join(f'<img src="{up}assets/sprites/cb-{n}.png" alt="" loading="lazy">' for n in ["hanabi", "ryujin", "arakawa", "soruto"])
-    return img + f'<div class="lineup" aria-hidden="true">{heroes}</div>'
+    return (img + f'<div class="lineup" aria-hidden="true">{heroes}</div>'
+            f'<img class="logo pixel" src="{up}assets/games/counterbound-logo.png" alt="" width="122" height="64" loading="lazy">')
   if s == "al-qadeh":
     return f'<img class="pixel" src="{up}assets/games/alqadeh-title.webp" alt="" loading="lazy" decoding="async"><i class="crt" aria-hidden="true"></i>'
   if s == "counterbound-past-beyond":
@@ -140,12 +142,17 @@ def tile_media(g, up=""):
   alt = {"rise-and-shine": "riseandshine-shot-1", "counterbound-past-beyond": "pastbeyond-shot-1"}.get(s)
   return img + (f'<img class="alt" src="{up}assets/games/{alt}.webp" alt="" loading="lazy" decoding="async">' if alt else "")
 
+def clip(up, name, pixel=False):
+  """A short gameplay loop that fades in behind the logo while the pointer is on the tile (no autoplay, so phones never download it)."""
+  return (f'<video class="alt hoverplay{" pixel" if pixel else ""}" muted loop playsinline preload="none" poster="{up}assets/video/{name}-poster.webp" aria-hidden="true">'
+          f'<source src="{up}assets/video/{name}.mp4" type="video/mp4"></video>')
+
 def parallax(up=""):
   layers = "".join(f'<i class="l{i}" style="background-image:url({up}assets/sprites/ribbit-{n}.png)"></i>' for i, n in enumerate(["far", "mid", "near"], 1))
   return f'<div class="parallax" aria-hidden="true">{layers}<span class="pip sprite" style="background-image:url({up}assets/sprites/pip-idle.png)"></span></div>'
 
 # ---------- home ----------
-LOGO_TILES = {"ribbit-trap", "rise-and-shine", "glowbind", "glowgrid", "al-qadeh", "counterbound-past-beyond"}  # tiles whose art carries the game's own logo
+LOGO_TILES = {"ribbit-trap", "rise-and-shine", "glowbind", "glowgrid", "al-qadeh", "counterbound-past-beyond", "counterbound"}  # tiles whose art carries the game's own logo
 tiles = "".join(
   f'<li class="{SIZE.get(s, "")}"><a class="tile t-{s}{" has-logo" if s in LOGO_TILES else ""}" href="games/{s}.html">{tile_media(BY[s])}'
   f'<span class="plate"><b>{e(BY[s]["name"])}</b><span class="chip status">{e(BY[s]["status"])}</span>'
@@ -168,6 +175,44 @@ faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "a
 itemlist = {"@type": "ItemList", "name": "Games by Debaba Studio Productions", "itemListElement": [
   {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/games/{g['slug']}.html", "name": g["name"]} for i, g in enumerate(GAMES)]}
 
+# Cameos on the parade ground, each a real sprite from its own game: Glowgrid blocks clear a line, Hanabi (Counterbound)
+# stands guard, an Al-Qa'deh card flips, and Pip (Ribbit Trap) licks a fly out of the air. The script below runs Pip.
+PLAYGROUND = (
+  '<span class="cameo gg-blocks"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="drop"></i></span>'
+  '<img class="cameo hanabi sprite" src="assets/sprites/cb-hanabi.png" alt="" width="72" height="96">'
+  '<span class="cameo card3d"><img class="face" src="assets/sprites/card-as.png" alt="" width="60" height="84"><img class="back" src="assets/sprites/card-back.png" alt="" width="60" height="84"></span>'
+  '<span class="cameo fly sprite" style="background-image:url(assets/sprites/fly.png)"></span>'
+  '<span class="cameo pipbox"><span class="pip2 sprite" style="background-image:url(assets/sprites/pip-idle.png)"></span></span>')
+PIP_JS = """<script>
+(() => {
+  const box = document.querySelector('.pipbox'), pip = box && box.firstElementChild, fly = document.querySelector('.cameo.fly');
+  if (!pip) return;
+  const calm = () => document.documentElement.classList.contains('calm');
+  const A = { idle: 8, tongue: 8, proud: 8, jump: 6, land: 6, croak: 8, smug: 8 };
+  let anim = 'idle', f = 0, queue = [], wait = 0;
+  const set = (a) => { anim = a; f = 0; pip.style.backgroundImage = 'url(assets/sprites/pip-' + a + '.png)'; };
+  const plan = () => ['flyin', 'tongue', 'proud', 'idle', 'jump', 'land', 'idle', 'smug', 'idle'];
+  queue = plan();
+  setInterval(() => {
+    if (calm()) return;
+    if (wait > 0) { wait--; f = (f + 1) % A[anim]; pip.style.backgroundPositionX = (-f * pip.offsetWidth) + 'px'; return; }
+    f++;
+    if (anim === 'tongue' && f === 3) fly.classList.remove('in');          // caught
+    if (anim === 'jump' && f === 1) box.classList.add('air');
+    if (anim === 'land' && f === 1) box.classList.remove('air');
+    if (f >= A[anim]) {
+      const next = queue.shift() || (queue = plan(), queue.shift());
+      if (next === 'flyin') { fly.classList.add('in'); set('idle'); wait = 18; }
+      else if (next === 'idle') { set('idle'); wait = 16; }
+      else set(next);
+      f = 0;
+    }
+    pip.style.backgroundPositionX = (-f * pip.offsetWidth) + 'px';
+  }, 90);
+  box.addEventListener('click', () => { if (!calm()) { queue.unshift('idle'); set('croak'); } });
+})();
+</script>"""
+
 home = f"""
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
@@ -181,9 +226,10 @@ home = f"""
       <p class="p-tags" aria-label="Player one: Firas. Player two: Fathi."><span><i></i>P1 FIRAS</span><span><i></i>P2 FATHI</span></p>
     </div>
   </div>
-  <div class="parade"><div aria-hidden="true">{parade}<span class="walker pip sprite" style="background-image:url(assets/sprites/pip-idle.png)"></span></div><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button></div>
+  <div class="parade"><div aria-hidden="true">{parade}{PLAYGROUND}</div><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button></div>
 </section>
 
+{PIP_JS}
 <section class="games" id="games" aria-labelledby="games-title"><div class="wrap">
   <div class="head-row"><h2 id="games-title">The lineup</h2><p>All in development · real screens from our builds</p></div>
   <ul class="mosaic">{tiles}</ul>
@@ -273,6 +319,8 @@ for i, g in enumerate(GAMES):
     hero = f'<img src="{up}assets/games/glowgrid-bg.webp" alt=""><img class="logo" src="{up}assets/games/glowgrid-logo.webp" alt="Glowgrid logo" width="800" height="440">'
   elif s == "al-qadeh":
     hero = f'<img class="pixel" src="{up}assets/games/alqadeh-title.webp" alt="Al-Qa&#39;deh title screen">'
+  elif s == "counterbound":
+    hero = f'<img src="{up}assets/games/{g["cover"]}.webp" alt="Counterbound key art"><img class="logo pixel" src="{up}assets/games/counterbound-logo.png" alt="Counterbound logo" width="122" height="64">'
   elif s == "counterbound-past-beyond":
     hero = f'<img src="{up}assets/games/{g["cover"]}.webp" alt="Counterbound: Past Beyond key art"><img class="logo pixel" src="{up}assets/games/pastbeyond-logo.png" alt="Past Beyond logo" width="222" height="108">'
   elif s == "rise-and-shine":
@@ -282,6 +330,10 @@ for i, g in enumerate(GAMES):
   shots = "".join(f'<figure{" class=\"pixel\"" if g["pixel"] else ""}><img src="{up}assets/games/{n}.webp" alt="{e(alt)}" {dims(n)} loading="lazy" decoding="async"><figcaption>Work in progress</figcaption></figure>' for n, alt in g["shots"])
   if s == "glowbind":
     shots = f'<figure class="pixel"><video controls preload="none" playsinline poster="{up}assets/video/glowbind-loop-poster.webp" aria-label="Glowbind trailer"><source src="{up}assets/video/glowbind-trailer.mp4" type="video/mp4"></video><figcaption>Trailer · work in progress</figcaption></figure>' + shots
+  if s in ("ribbit-trap", "rise-and-shine"):
+    clipname = {"ribbit-trap": "ribbit-clips", "rise-and-shine": "riseandshine-clips"}[s]
+    shots = (f'<figure{" class=\"pixel\"" if g["pixel"] else ""}><video controls muted loop playsinline preload="none" poster="{up}assets/video/{clipname}-poster.webp" aria-label="{e(g["name"])} gameplay clip">'
+             f'<source src="{up}assets/video/{clipname}.mp4" type="video/mp4"></video><figcaption>Gameplay · work in progress</figcaption></figure>') + shots
   if s == "glowgrid":
     shots = shots.replace("<figure>", '<figure style="max-width:420px">')
   facts = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in [

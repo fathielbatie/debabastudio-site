@@ -63,7 +63,7 @@ GAMES = [
       "A bright, stylised 1962 atomic-age city.",
       "Creative direction by Fathi's son, the studio's youngest designer.",
       "Made for Android and iOS."],
-    cover="riseandshine-cover", shots=[("riseandshine-shot-1", "Rise and Shine: a hall with a stage, in-engine capture")]),
+    cover="riseandshine-cover", shots=[("riseandshine-mainstreet", "Rise and Shine: Jack arrives on Main Street"), ("riseandshine-fight", "Rise and Shine: a fight in the dime store"), ("riseandshine-street", "Rise and Shine: the 1962 atomic-age city"), ("riseandshine-sirens", "Rise and Shine: days until the sirens")]),
 ]
 
 # Short tile lines (keep under ~6 words) and the home mosaic layout, in order.
