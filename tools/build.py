@@ -78,7 +78,7 @@ def page(path, title, desc, body, *, depth=0, current="", schema=None, image="/a
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="preload" href="{up}assets/fonts/Righteous.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{up}assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="stylesheet" href="{up}assets/site.css?v=20261129">
 {ld({"@context": "https://schema.org", "@graph": graph})}
 </head>
 <body>
@@ -115,19 +115,28 @@ def title_html(g):
 def tile_media(g, up=""):
   s = g["slug"]
   if s == "glowbind":
-    return (f'<video class="pixel hoverplay" autoplay muted loop playsinline preload="none" poster="{up}assets/video/glowbind-loop-poster.webp" aria-hidden="true">'
+    return (f'<img class="logo pixel" src="{up}assets/games/glowbind-logo.png" alt="" width="232" height="36">'
+            f'<video class="pixel hoverplay" autoplay muted loop playsinline preload="none" poster="{up}assets/video/glowbind-loop-poster.webp" aria-hidden="true">'
             f'<source src="{up}assets/video/glowbind-loop.mp4" type="video/mp4"></video>')
   if s == "ribbit-trap":
-    return parallax(up)
+    return parallax(up) + f'<img class="logo pixel" src="{up}assets/games/ribbit-logo.png" alt="" width="234" height="126">'
+  if s == "rise-and-shine":
+    return (f'<img class="alt" src="{up}assets/games/riseandshine-shot-1.webp" alt="" loading="lazy" decoding="async">'
+            f'<img class="logo" src="{up}assets/games/riseandshine-logo.webp" alt="" width="1200" height="574" loading="lazy">')
   if s == "glowgrid":
-    return (f'<div class="gg" aria-hidden="true">'
+    return (f'<img src="{up}assets/games/glowgrid-bg.webp" alt="" loading="lazy" decoding="async">'
+            f'<img class="logo" src="{up}assets/games/glowgrid-logo.webp" alt="" width="800" height="440" loading="lazy">'
+            f'<div class="gg" aria-hidden="true">'
             f'<img class="ph p1" src="{up}assets/games/glowgrid-shot-1.webp" alt="" loading="lazy"><img class="ph p2" src="{up}assets/games/glowgrid-shot-2.webp" alt="" loading="lazy"></div>')
   img = f'<img{" class=\"pixel\"" if g["pixel"] else ""} src="{up}assets/games/{g["cover"]}.webp" alt="" loading="lazy" decoding="async">'
   if s == "counterbound":
     heroes = "".join(f'<img src="{up}assets/sprites/cb-{n}.png" alt="" loading="lazy">' for n in ["hanabi", "ryujin", "arakawa", "soruto"])
     return img + f'<div class="lineup" aria-hidden="true">{heroes}</div>'
   if s == "al-qadeh":
-    return img + '<i class="crt" aria-hidden="true"></i>'
+    return f'<img class="pixel" src="{up}assets/games/alqadeh-title.webp" alt="" loading="lazy" decoding="async"><i class="crt" aria-hidden="true"></i>'
+  if s == "counterbound-past-beyond":
+    return (img + f'<img class="alt" src="{up}assets/games/pastbeyond-shot-1.webp" alt="" loading="lazy" decoding="async">'
+            f'<img class="logo pixel" src="{up}assets/games/pastbeyond-logo.png" alt="" width="222" height="108" loading="lazy">')
   alt = {"rise-and-shine": "riseandshine-shot-1", "counterbound-past-beyond": "pastbeyond-shot-1"}.get(s)
   return img + (f'<img class="alt" src="{up}assets/games/{alt}.webp" alt="" loading="lazy" decoding="async">' if alt else "")
 
@@ -136,8 +145,9 @@ def parallax(up=""):
   return f'<div class="parallax" aria-hidden="true">{layers}<span class="pip sprite" style="background-image:url({up}assets/sprites/pip-idle.png)"></span></div>'
 
 # ---------- home ----------
+LOGO_TILES = {"ribbit-trap", "rise-and-shine", "glowbind", "glowgrid", "al-qadeh", "counterbound-past-beyond"}  # tiles whose art carries the game's own logo
 tiles = "".join(
-  f'<li class="{SIZE.get(s, "")}"><a class="tile t-{s}" href="games/{s}.html">{tile_media(BY[s])}'
+  f'<li class="{SIZE.get(s, "")}"><a class="tile t-{s}{" has-logo" if s in LOGO_TILES else ""}" href="games/{s}.html">{tile_media(BY[s])}'
   f'<span class="plate"><b>{e(BY[s]["name"])}</b><span class="chip status">{e(BY[s]["status"])}</span>'
   f'<span class="hook"><span class="sr">: </span>{e(TAGLINES[s])}</span></span></a></li>' for s in MOSAIC)
 
@@ -256,9 +266,17 @@ for i, g in enumerate(GAMES):
   up, s = "../", g["slug"]
   nxt = GAMES[(i + 1) % len(GAMES)]
   if s == "glowbind":
-    hero = f'<video class="pixel" autoplay muted loop playsinline poster="{up}assets/video/glowbind-loop-poster.webp" aria-hidden="true"><source src="{up}assets/video/glowbind-loop.mp4" type="video/mp4"></video>'
+    hero = f'<img class="logo pixel" src="{up}assets/games/glowbind-logo.png" alt="Glowbind logo" width="232" height="36"><video class="pixel" autoplay muted loop playsinline poster="{up}assets/video/glowbind-loop-poster.webp" aria-hidden="true"><source src="{up}assets/video/glowbind-loop.mp4" type="video/mp4"></video>'
   elif s == "ribbit-trap":
-    hero = parallax(up)
+    hero = parallax(up) + f'<img class="logo pixel" src="{up}assets/games/ribbit-logo.png" alt="Ribbit Trap logo" width="234" height="126">'
+  elif s == "glowgrid":
+    hero = f'<img src="{up}assets/games/glowgrid-bg.webp" alt=""><img class="logo" src="{up}assets/games/glowgrid-logo.webp" alt="Glowgrid logo" width="800" height="440">'
+  elif s == "al-qadeh":
+    hero = f'<img class="pixel" src="{up}assets/games/alqadeh-title.webp" alt="Al-Qa&#39;deh title screen">'
+  elif s == "counterbound-past-beyond":
+    hero = f'<img src="{up}assets/games/{g["cover"]}.webp" alt="Counterbound: Past Beyond key art"><img class="logo pixel" src="{up}assets/games/pastbeyond-logo.png" alt="Past Beyond logo" width="222" height="108">'
+  elif s == "rise-and-shine":
+    hero = f'<div class="logo-stage"><img class="logo" src="{up}assets/games/riseandshine-logo.webp" alt="Rise and Shine logo" width="1200" height="574"></div>'
   else:
     hero = f'<img{" class=\"pixel\"" if g["pixel"] else ""} src="{up}assets/games/{g.get("hero", g["cover"])}.webp" alt="{e(g["name"])} key art" {dims(g.get("hero", g["cover"]))}>'
   shots = "".join(f'<figure{" class=\"pixel\"" if g["pixel"] else ""}><img src="{up}assets/games/{n}.webp" alt="{e(alt)}" {dims(n)} loading="lazy" decoding="async"><figcaption>Work in progress</figcaption></figure>' for n, alt in g["shots"])
